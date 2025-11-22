@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<UML:UMLDiagram
+    xmi:version="2.0"
+    xmlns:xmi="http://www.omg.org/XMI"
+    xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+    xmlns:UML="platform:/resource/tp3/UML.ecore"
+    xsi:schemaLocation="platform:/resource/tp3/UML.ecore UML.ecore">
+  <Elements
+      xsi:type="UML:UMLClasse"
+      Nom="Article">
+    <Attributes
+        Nom="code"
+        Type="int"/>
+    <Attributes
+        Nom="designation"
+        Type="string"
+        Visibilite="private"/>
+    <Attributes
+        Nom="prix"
+        Type="float"
+        Visibilite="private"/>
+  </Elements>
+</UML:UMLDiagram>

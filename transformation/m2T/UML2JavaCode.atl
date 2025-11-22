@@ -1,0 +1,188 @@
+-- ATL QUERY : Generation du code Java textuel
+query UML2JavaCode = 
+    let classes : Sequence(String) = 
+        UML!UMLClasse.allInstances()
+            ->collect(c | thisModule.generateJavaClass(c))
+    in
+    let result : String = thisModule.joinWithSeparator(classes, '\n\n========================================\n\n')
+    in
+    result.println();
+
+-- Helper pour joindre des strings avec un séparateur
+helper def: joinWithSeparator(seq : Sequence(String), sep : String) : String =
+    if seq->isEmpty() then
+        ''
+    else if seq->size() = 1 then
+        seq->first()
+    else
+        seq->first() + sep + thisModule.joinWithSeparator(seq->subSequence(2, seq->size()), sep)
+    endif endif;
+
+-- Helper pour joindre des strings (sans séparateur à la fin)
+helper def: join(seq : Sequence(String), sep : String) : String =
+    if seq->isEmpty() then
+        ''
+    else if seq->size() = 1 then
+        seq->first()
+    else
+        seq->iterate(s; acc : String = '' |
+            if acc = '' then
+                s
+            else
+                acc + sep + s
+            endif
+        )
+    endif endif;
+
+-- Generation d'une classe Java complète
+helper def: generateJavaClass(c : UML!UMLClasse) : String =
+    'public class ' + c.Nom + ' {\n\n' +
+    thisModule.generateFields(c) +
+    thisModule.generateAssociations(c) +
+    '\n' +
+    thisModule.generateConstructor(c) +
+    '\n' +
+    thisModule.generateGettersSetters(c) +
+    thisModule.generateAssociationMethods(c) +
+    '}';
+
+-- Generation des attributs privés
+helper def: generateFields(c : UML!UMLClasse) : String =
+    if c.Attributes->size() > 0 then
+        let fields : Sequence(String) = 
+            c.Attributes->collect(attr |
+                '    private ' + attr.Type + ' ' + attr.Nom + ';'
+            )
+        in
+        '    // Attributs\n' +
+        thisModule.join(fields, '\n') + '\n\n'
+    else
+        ''
+    endif;
+
+
+-- Generation des associations
+helper def: generateAssociations(c : UML!UMLClasse) : String =
+    if c.associations->size() > 0 then
+        let assocs : Sequence(String) = 
+            c.associations->collect(assoc |
+                let type : String = 
+                    if assoc.multiplicite = '1' or assoc.multiplicite = '0..1' then
+                        assoc.cible.Nom
+                    else
+                        'List<' + assoc.cible.Nom + '>'
+                    endif
+                in
+                '    private ' + type + ' ' + assoc.nom + ';'
+            )
+        in
+        '    // Associations\n' +
+        thisModule.join(assocs, '\n') + '\n\n'
+    else
+        ''
+    endif;
+
+
+-- Generation du constructeur
+helper def: generateConstructor(c : UML!UMLClasse) : String =
+    let collections : Sequence(UML!UMLAssociation) = 
+        c.associations->select(a | a.multiplicite = '*' or a.multiplicite = '0..*')
+    in
+    let initStatements : Sequence(String) =
+        collections->collect(a | '        this.' + a.nom + ' = new ArrayList<>();')
+    in
+    let initCode : String =
+        if initStatements->size() > 0 then
+            thisModule.join(initStatements, '\n') + '\n'
+        else
+            '        // Constructeur vide\n'
+        endif
+    in
+    '    // Constructeur\n' +
+    '    public ' + c.Nom + '() {\n' +
+    initCode +
+    '    }\n';
+
+
+-- Generation des getters/setters pour attributs
+helper def: generateGettersSetters(c : UML!UMLClasse) : String =
+    if c.Attributes->size() > 0 then
+        let methods : Sequence(String) =
+            c.Attributes->collect(attr |
+                thisModule.generateGetterSetter(attr.Nom, attr.Type)
+            )
+        in
+        '\n    // Getters et Setters pour attributs\n' +
+        thisModule.join(methods, '\n\n') + '\n'
+    else
+        ''
+    endif;
+
+-- Helper pour generer un getter/setter
+helper def: generateGetterSetter(nom : String, type : String) : String =
+    let capitalizedNom : String = thisModule.toCapitalize(nom)
+    in
+    -- Getter
+    '    public ' + type + ' get' + capitalizedNom + '() {\n' +
+    '        return this.' + nom + ';\n' +
+    '    }\n\n' +
+    -- Setter
+    '    public void set' + capitalizedNom + '(' + type + ' ' + nom + ') {\n' +
+    '        this.' + nom + ' = ' + nom + ';\n' +
+    '    }';
+
+-- generation des getters/setters pour associations
+helper def: generateAssociationMethods(c : UML!UMLClasse) : String =
+    if c.associations->size() > 0 then
+        let methods : Sequence(String) =
+            c.associations->collect(assoc |
+                thisModule.generateAssociationMethod(assoc)
+            )
+        in
+        '\n    // Getters et Setters pour associations\n' +
+        thisModule.join(methods, '\n\n') + '\n'
+    else
+        ''
+    endif;
+
+-- Helper pour generer les méthodes d'une association
+helper def: generateAssociationMethod(assoc : UML!UMLAssociation) : String =
+    let type : String = 
+        if assoc.multiplicite = '1' or assoc.multiplicite = '0..1' then
+            assoc.cible.Nom
+        else
+            'List<' + assoc.cible.Nom + '>'
+        endif
+    in
+    let capitalizedNom : String = thisModule.toCapitalize(assoc.nom)
+    in
+    let capitalizedCible : String = thisModule.toCapitalize(assoc.cible.Nom)
+    in
+    -- Getter
+    '    public ' + type + ' get' + capitalizedNom + '() {\n' +
+    '        return this.' + assoc.nom + ';\n' +
+    '    }\n\n' +
+    -- Setter
+    '    public void set' + capitalizedNom + '(' + type + ' ' + assoc.nom + ') {\n' +
+    '        this.' + assoc.nom + ' = ' + assoc.nom + ';\n' +
+    '    }' +
+    -- Méthode add pour collections
+    if assoc.multiplicite = '*' or assoc.multiplicite = '0..*' then
+        '\n\n    public void add' + capitalizedCible + '(' +
+        assoc.cible.Nom + ' ' + assoc.cible.Nom.toLower() + ') {\n' +
+        '        if (this.' + assoc.nom + ' == null) {\n' +
+        '            this.' + assoc.nom + ' = new ArrayList<>();\n' +
+        '        }\n' +
+        '        this.' + assoc.nom + '.add(' + assoc.cible.Nom.toLower() + ');\n' +
+        '    }'
+    else
+        ''
+    endif;
+
+-- Helper toCapitalize
+helper def: toCapitalize(chaine : String) : String =
+    if chaine.size() > 0 then
+        chaine.substring(1, 1).toUpper() + chaine.substring(2, chaine.size())
+    else
+        chaine
+    endif;

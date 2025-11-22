@@ -1,0 +1,175 @@
+module UML2Java;
+
+create OUT : JAVA from IN : UML;
+
+-- ============================================================
+-- HELPERS
+-- ============================================================
+
+-- Helper pour vérifier si un attribut est private
+helper context UML!UMLAttribut def: isPrivate() : Boolean =
+    self.Visibilite = #private;
+
+-- Helper pour convertir le premier caractère d'une chaîne en majuscule
+helper def: toCapitalize(chaine : String) : String =
+    if chaine.size() > 0 then
+        chaine.substring(1, 1).toUpper() + chaine.substring(2, chaine.size())
+    else
+        chaine
+    endif;
+
+-- ============================================================
+-- RÈGLES PRINCIPALES
+-- ============================================================
+
+-- Transformation du diagramme UML en diagramme Java
+rule UMLDiagram2JavaDiagram {
+    from
+        umlDiag : UML!UMLDiagram
+    to
+        javaDiag : JAVA!JavaDiagram (
+            Elements <- umlDiag.Elements
+        )
+}
+
+-- ============================================================
+-- MODIFICATION : Cette règle gère maintenant les associations
+-- ============================================================
+rule UMLClasse2JavaClasse {
+    from
+        umlClass : UML!UMLClasse
+    to
+        javaClass : JAVA!JavaClasse (
+            Nom <- umlClass.Nom,
+            champs <- umlClass.Attributes,
+            
+            -- NOUVEAU : Transformation des associations
+            associations <- umlClass.associations,
+            
+            -- Generation des getters et setters pour attributs privés
+            methodes <- umlClass.Attributes->select(attr | attr.isPrivate())
+                ->collect(attr | Sequence{
+                    thisModule.createGetter(attr),
+                    thisModule.createSetter(attr)
+                })->flatten()
+                
+            -- NOUVEAU : Getters/Setters pour associations
+            ->union(
+                umlClass.associations->collect(assoc | Sequence{
+                    thisModule.createGetterAssociation(assoc),
+                    thisModule.createSetterAssociation(assoc)
+                })->flatten()
+            )
+        )
+}
+
+-- Transformation des attributs UML en champs Java
+rule UMLAttribut2Field {
+    from
+        umlAttr : UML!UMLAttribut
+    to
+        javaField : JAVA!Field (
+            Nom <- umlAttr.Nom,
+            Type <- umlAttr.Type,
+            Visibilite <- umlAttr.Visibilite
+        )
+}
+
+-- ============================================================
+-- NOUVEAU : Transformation des associations UML vers Java
+-- ============================================================
+rule UMLAssociation2JavaAssociation {
+    from
+        umlAssoc : UML!UMLAssociation
+    to
+        javaAssoc : JAVA!JavaAssociation (
+            nom <- umlAssoc.nom,
+            type <- umlAssoc.cible.Nom,
+            multiplicite <- umlAssoc.multiplicite
+        )
+}
+
+-- ============================================================
+-- RÈGLES LAZY POUR ATTRIBUTS (inchangées)
+-- ============================================================
+
+lazy rule createGetter {
+    from
+        a : UML!UMLAttribut
+    to
+        g : JAVA!Methode (
+            Nom <- 'get' + thisModule.toCapitalize(a.Nom),
+            retour <- a.Type,
+            Visibilite <- #public
+        )
+}
+
+lazy rule createSetter {
+    from
+        a : UML!UMLAttribut
+    to
+        s : JAVA!Methode (
+            Nom <- 'set' + thisModule.toCapitalize(a.Nom),
+            retour <- 'void',
+            Visibilite <- #public,
+            Parametres <- Sequence { thisModule.createParameter(a) }
+        )
+}
+
+lazy rule createParameter {
+    from
+        a : UML!UMLAttribut
+    to
+        p : JAVA!Parametre (
+            Nom <- a.Nom,
+            Type <- a.Type
+        )
+}
+
+-- ============================================================
+-- NOUVEAU : RÈGLES LAZY POUR ASSOCIATIONS
+-- ============================================================
+
+-- Getter pour association
+lazy rule createGetterAssociation {
+    from
+        assoc : UML!UMLAssociation
+    to
+        g : JAVA!Methode (
+            Nom <- 'get' + thisModule.toCapitalize(assoc.nom),
+            retour <- if assoc.multiplicite = '1' or assoc.multiplicite = '0..1' then
+                        assoc.cible.Nom
+                      else
+                        'List<' + assoc.cible.Nom + '>'
+                      endif,
+            Visibilite <- #public
+        )
+}
+
+-- Setter pour association
+lazy rule createSetterAssociation {
+    from
+        assoc : UML!UMLAssociation
+    to
+        s : JAVA!Methode (
+            Nom <- 'set' + thisModule.toCapitalize(assoc.nom),
+            retour <- 'void',
+            Visibilite <- #public,
+            Parametres <- Sequence { thisModule.createParameterAssociation(assoc) }
+        )
+}
+
+-- Paramètre pour setter d'association
+lazy rule createParameterAssociation {
+    from
+        assoc : UML!UMLAssociation
+    to
+        p : JAVA!Parametre (
+            Nom <- assoc.nom,
+            Type <- if assoc.multiplicite = '1' or assoc.multiplicite = '0..1' then
+                        assoc.cible.Nom
+                    else
+                        'List<' + assoc.cible.Nom + '>'
+                    endif
+        )
+}

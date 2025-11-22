@@ -1,0 +1,50 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ecore:EPackage xmi:version="2.0" xmlns:xmi="http://www.omg.org/XMI" 
+    xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+    xmlns:ecore="http://www.eclipse.org/emf/2002/Ecore" 
+    name="UML" nsURI="platform:/resource/tp3/UML.ecore" nsPrefix="UML">
+  
+  <eClassifiers xsi:type="ecore:EClass" name="UMLElement" abstract="true"/>
+  
+  <eClassifiers xsi:type="ecore:EClass" name="UMLDiagram">
+    <eStructuralFeatures xsi:type="ecore:EReference" name="Elements" upperBound="-1"
+        eType="#//UMLElement" containment="true"/>
+  </eClassifiers>
+  
+  <eClassifiers xsi:type="ecore:EClass" name="UMLClasse" eSuperTypes="#//UMLElement">
+    <eStructuralFeatures xsi:type="ecore:EAttribute" name="Nom" 
+        eType="ecore:EDataType http://www.eclipse.org/emf/2002/Ecore#//EString"/>
+    <eStructuralFeatures xsi:type="ecore:EReference" name="Attributes" upperBound="-1"
+        eType="#//UMLAttribut" containment="true"/>
+    
+    <!-- NOUVEAU : Ajout des associations -->
+    <eStructuralFeatures xsi:type="ecore:EReference" name="associations" upperBound="-1"
+        eType="#//UMLAssociation" containment="true"/>
+  </eClassifiers>
+  
+  <eClassifiers xsi:type="ecore:EClass" name="UMLAttribut" eSuperTypes="#//UMLElement">
+    <eStructuralFeatures xsi:type="ecore:EAttribute" name="Nom" 
+        eType="ecore:EDataType http://www.eclipse.org/emf/2002/Ecore#//EString"/>
+    <eStructuralFeatures xsi:type="ecore:EAttribute" name="Type" 
+        eType="ecore:EDataType http://www.eclipse.org/emf/2002/Ecore#//EString"/>
+    <eStructuralFeatures xsi:type="ecore:EAttribute" name="Visibilite" 
+        eType="#//Listevisibilite"/>
+  </eClassifiers>
+  
+  <!-- NOUVEAU : Méta-classe UMLAssociation -->
+  <eClassifiers xsi:type="ecore:EClass" name="UMLAssociation" eSuperTypes="#//UMLElement">
+    <eStructuralFeatures xsi:type="ecore:EAttribute" name="nom" 
+        eType="ecore:EDataType http://www.eclipse.org/emf/2002/Ecore#//EString"/>
+    <eStructuralFeatures xsi:type="ecore:EAttribute" name="multiplicite" 
+        eType="ecore:EDataType http://www.eclipse.org/emf/2002/Ecore#//EString"/>
+    <eStructuralFeatures xsi:type="ecore:EReference" name="cible" 
+        eType="#//UMLClasse"/>
+  </eClassifiers>
+  
+  <eClassifiers xsi:type="ecore:EEnum" name="Listevisibilite">
+    <eLiterals name="public"/>
+    <eLiterals name="protected" value="1"/>
+    <eLiterals name="package_freindly" value="2"/>
+    <eLiterals name="private" value="3"/>
+  </eClassifiers>
+</ecore:EPackage>

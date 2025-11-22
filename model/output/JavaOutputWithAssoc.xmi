@@ -1,0 +1,43 @@
+<?xml version="1.0" encoding="ISO-8859-1"?>
+<java:JavaDiagram xmi:version="2.0" xmlns:xmi="http://www.omg.org/XMI" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:java="http://www.example.org/java">
+  <Elements xsi:type="java:JavaClasse" Nom="Article">
+    <champs Nom="code" Type="int"/>
+    <champs Nom="designation" Type="String" Visibilite="private"/>
+    <champs Nom="prix" Type="float" Visibilite="private"/>
+    <methodes Nom="getDesignation" retour="String"/>
+    <methodes Nom="setDesignation" retour="void">
+      <Parametres Nom="designation" Type="String"/>
+    </methodes>
+    <methodes Nom="getPrix" retour="float"/>
+    <methodes Nom="setPrix" retour="void">
+      <Parametres Nom="prix" Type="float"/>
+    </methodes>
+    <methodes Nom="getCategorie" retour="Categorie"/>
+    <methodes Nom="setCategorie" retour="void">
+      <Parametres Nom="categorie" Type="Categorie"/>
+    </methodes>
+    <associations nom="categorie" type="Categorie" multiplicite="1"/>
+  </Elements>
+  <Elements xsi:type="java:JavaClasse" Nom="Categorie">
+    <champs Nom="id" Type="int" Visibilite="private"/>
+    <champs Nom="libelle" Type="String" Visibilite="private"/>
+    <champs Nom="description" Type="String" Visibilite="private"/>
+    <methodes Nom="getId" retour="int"/>
+    <methodes Nom="setId" retour="void">
+      <Parametres Nom="id" Type="int"/>
+    </methodes>
+    <methodes Nom="getLibelle" retour="String"/>
+    <methodes Nom="setLibelle" retour="void">
+      <Parametres Nom="libelle" Type="String"/>
+    </methodes>
+    <methodes Nom="getDescription" retour="String"/>
+    <methodes Nom="setDescription" retour="void">
+      <Parametres Nom="description" Type="String"/>
+    </methodes>
+    <methodes Nom="getArticles" retour="List&lt;Article>"/>
+    <methodes Nom="setArticles" retour="void">
+      <Parametres Nom="articles" Type="List&lt;Article>"/>
+    </methodes>
+    <associations nom="articles" type="Article" multiplicite="*"/>
+  </Elements>
+</java:JavaDiagram>

@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="ISO-8859-1"?>
+<java:JavaDiagram xmi:version="2.0" xmlns:xmi="http://www.omg.org/XMI" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:java="http://www.example.org/java">
+  <Elements xsi:type="java:JavaClasse" Nom="Article">
+    <champs Nom="code" Type="int"/>
+    <champs Nom="designation" Type="string" Visibilite="private"/>
+    <champs Nom="prix" Type="float" Visibilite="private"/>
+    <methodes Nom="getDesignation" retour="string"/>
+    <methodes Nom="setDesignation" retour="void">
+      <Parametres Nom="designation" Type="string"/>
+    </methodes>
+    <methodes Nom="getPrix" retour="float"/>
+    <methodes Nom="setPrix" retour="void">
+      <Parametres Nom="prix" Type="float"/>
+    </methodes>
+  </Elements>
+</java:JavaDiagram>

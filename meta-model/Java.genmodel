@@ -1,0 +1,39 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<genmodel:GenModel xmi:version="2.0" xmlns:xmi="http://www.omg.org/XMI" xmlns:ecore="http://www.eclipse.org/emf/2002/Ecore"
+    xmlns:genmodel="http://www.eclipse.org/emf/2002/GenModel" modelDirectory="/tp3_atl/src" modelPluginID="tp3_atl" modelName="Java"
+    rootExtendsClass="org.eclipse.emf.ecore.impl.MinimalEObjectImpl$Container" importerID="org.eclipse.emf.importer.ecore"
+    complianceLevel="21.0" copyrightFields="false" operationReflection="true" importOrganizing="true">
+  <foreignModel>Java.ecore</foreignModel>
+  <genPackages prefix="Java" disposableProviderFactory="true" ecorePackage="Java.ecore#/">
+    <genEnums typeSafeEnumCompatible="false" ecoreEnum="Java.ecore#//Listevisibilite">
+      <genEnumLiterals ecoreEnumLiteral="Java.ecore#//Listevisibilite/public"/>
+      <genEnumLiterals ecoreEnumLiteral="Java.ecore#//Listevisibilite/protected"/>
+      <genEnumLiterals ecoreEnumLiteral="Java.ecore#//Listevisibilite/package_friendly"/>
+      <genEnumLiterals ecoreEnumLiteral="Java.ecore#//Listevisibilite/private"/>
+    </genEnums>
+    <genClasses ecoreClass="Java.ecore#//JavaDiagram">
+      <genFeatures property="None" children="true" createChild="true" ecoreFeature="ecore:EReference Java.ecore#//JavaDiagram/Elements"/>
+    </genClasses>
+    <genClasses image="false" ecoreClass="Java.ecore#//JavaElement"/>
+    <genClasses ecoreClass="Java.ecore#//JavaClasse">
+      <genFeatures createChild="false" ecoreFeature="ecore:EAttribute Java.ecore#//JavaClasse/Nom"/>
+      <genFeatures property="None" children="true" createChild="true" ecoreFeature="ecore:EReference Java.ecore#//JavaClasse/champs"/>
+      <genFeatures property="None" children="true" createChild="true" ecoreFeature="ecore:EReference Java.ecore#//JavaClasse/methodes"/>
+    </genClasses>
+    <genClasses ecoreClass="Java.ecore#//Field">
+      <genFeatures createChild="false" ecoreFeature="ecore:EAttribute Java.ecore#//Field/Nom"/>
+      <genFeatures createChild="false" ecoreFeature="ecore:EAttribute Java.ecore#//Field/Type"/>
+      <genFeatures createChild="false" ecoreFeature="ecore:EAttribute Java.ecore#//Field/Visibilite"/>
+    </genClasses>
+    <genClasses ecoreClass="Java.ecore#//Methode">
+      <genFeatures createChild="false" ecoreFeature="ecore:EAttribute Java.ecore#//Methode/Nom"/>
+      <genFeatures createChild="false" ecoreFeature="ecore:EAttribute Java.ecore#//Methode/retour"/>
+      <genFeatures createChild="false" ecoreFeature="ecore:EAttribute Java.ecore#//Methode/Visibilite"/>
+      <genFeatures property="None" children="true" createChild="true" ecoreFeature="ecore:EReference Java.ecore#//Methode/Parametres"/>
+    </genClasses>
+    <genClasses ecoreClass="Java.ecore#//Parametre">
+      <genFeatures createChild="false" ecoreFeature="ecore:EAttribute Java.ecore#//Parametre/Nom"/>
+      <genFeatures createChild="false" ecoreFeature="ecore:EAttribute Java.ecore#//Parametre/Type"/>
+    </genClasses>
+  </genPackages>
+</genmodel:GenModel>

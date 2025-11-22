@@ -1,0 +1,70 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ecore:EPackage xmi:version="2.0" xmlns:xmi="http://www.omg.org/XMI" 
+    xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+    xmlns:ecore="http://www.eclipse.org/emf/2002/Ecore" 
+    name="java" nsURI="http://www.example.org/java" nsPrefix="java">
+  
+  <eClassifiers xsi:type="ecore:EEnum" name="Listevisibilite">
+    <eLiterals name="public"/>
+    <eLiterals name="protected" value="1"/>
+    <eLiterals name="package_friendly" value="2"/>
+    <eLiterals name="private" value="3"/>
+  </eClassifiers>
+  
+  <eClassifiers xsi:type="ecore:EClass" name="JavaDiagram">
+    <eStructuralFeatures xsi:type="ecore:EReference" name="Elements" upperBound="-1"
+        eType="#//JavaElement" containment="true"/>
+  </eClassifiers>
+  
+  <eClassifiers xsi:type="ecore:EClass" name="JavaElement" abstract="true"/>
+  
+  <eClassifiers xsi:type="ecore:EClass" name="JavaClasse" eSuperTypes="#//JavaElement">
+    <eStructuralFeatures xsi:type="ecore:EAttribute" name="Nom" 
+        eType="ecore:EDataType http://www.eclipse.org/emf/2002/Ecore#//EString"/>
+    <eStructuralFeatures xsi:type="ecore:EReference" name="champs" upperBound="-1"
+        eType="#//Field" containment="true"/>
+    <eStructuralFeatures xsi:type="ecore:EReference" name="methodes" upperBound="-1"
+        eType="#//Methode" containment="true"/>
+    
+    <!-- NOUVEAU : Ajout des associations -->
+    <eStructuralFeatures xsi:type="ecore:EReference" name="associations" upperBound="-1"
+        eType="#//JavaAssociation" containment="true"/>
+  </eClassifiers>
+  
+  <eClassifiers xsi:type="ecore:EClass" name="Field" eSuperTypes="#//JavaElement">
+    <eStructuralFeatures xsi:type="ecore:EAttribute" name="Nom" 
+        eType="ecore:EDataType http://www.eclipse.org/emf/2002/Ecore#//EString"/>
+    <eStructuralFeatures xsi:type="ecore:EAttribute" name="Type" 
+        eType="ecore:EDataType http://www.eclipse.org/emf/2002/Ecore#//EString"/>
+    <eStructuralFeatures xsi:type="ecore:EAttribute" name="Visibilite" 
+        eType="#//Listevisibilite"/>
+  </eClassifiers>
+  
+  <eClassifiers xsi:type="ecore:EClass" name="Methode" eSuperTypes="#//JavaElement">
+    <eStructuralFeatures xsi:type="ecore:EAttribute" name="Nom" 
+        eType="ecore:EDataType http://www.eclipse.org/emf/2002/Ecore#//EString"/>
+    <eStructuralFeatures xsi:type="ecore:EAttribute" name="retour" 
+        eType="ecore:EDataType http://www.eclipse.org/emf/2002/Ecore#//EString"/>
+    <eStructuralFeatures xsi:type="ecore:EAttribute" name="Visibilite" 
+        eType="#//Listevisibilite"/>
+    <eStructuralFeatures xsi:type="ecore:EReference" name="Parametres" upperBound="-1"
+        eType="#//Parametre" containment="true"/>
+  </eClassifiers>
+  
+  <eClassifiers xsi:type="ecore:EClass" name="Parametre">
+    <eStructuralFeatures xsi:type="ecore:EAttribute" name="Nom" 
+        eType="ecore:EDataType http://www.eclipse.org/emf/2002/Ecore#//EString"/>
+    <eStructuralFeatures xsi:type="ecore:EAttribute" name="Type" 
+        eType="ecore:EDataType http://www.eclipse.org/emf/2002/Ecore#//EString"/>
+  </eClassifiers>
+  
+  <!-- NOUVEAU : Méta-classe JavaAssociation -->
+  <eClassifiers xsi:type="ecore:EClass" name="JavaAssociation" eSuperTypes="#//JavaElement">
+    <eStructuralFeatures xsi:type="ecore:EAttribute" name="nom" 
+        eType="ecore:EDataType http://www.eclipse.org/emf/2002/Ecore#//EString"/>
+    <eStructuralFeatures xsi:type="ecore:EAttribute" name="type" 
+        eType="ecore:EDataType http://www.eclipse.org/emf/2002/Ecore#//EString"/>
+    <eStructuralFeatures xsi:type="ecore:EAttribute" name="multiplicite" 
+        eType="ecore:EDataType http://www.eclipse.org/emf/2002/Ecore#//EString"/>
+  </eClassifiers>
+</ecore:EPackage>

@@ -1,0 +1,47 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<UML:UMLDiagram
+    xmi:version="2.0"
+    xmlns:xmi="http://www.omg.org/XMI"
+    xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+    xmlns:UML="platform:/resource/tp3/UML.ecore"
+    xsi:schemaLocation="platform:/resource/tp3/UML.ecore UML.ecore">
+  <Elements
+      xsi:type="UML:UMLClasse"
+      Nom="Article">
+    <Attributes
+        Nom="code"
+        Type="int"/>
+    <Attributes
+        Nom="designation"
+        Type="String"
+        Visibilite="private"/>
+    <Attributes
+        Nom="prix"
+        Type="float"
+        Visibilite="private"/>
+    <associations
+        nom="categorie"
+        multiplicite="1"
+        cible="//@Elements.1"/>
+  </Elements>
+  <Elements
+      xsi:type="UML:UMLClasse"
+      Nom="Categorie">
+    <Attributes
+        Nom="id"
+        Type="int"
+        Visibilite="private"/>
+    <Attributes
+        Nom="libelle"
+        Type="String"
+        Visibilite="private"/>
+    <Attributes
+        Nom="description"
+        Type="String"
+        Visibilite="private"/>
+    <associations
+        nom="articles"
+        multiplicite="*"
+        cible="//@Elements.0"/>
+  </Elements>
+</UML:UMLDiagram>
